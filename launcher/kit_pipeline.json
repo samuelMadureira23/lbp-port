@@ -1,0 +1,31 @@
+{
+  "_nota": "LBP1 (T-161). Montagem no PC do usuario a partir do ELF dele (work\\eboot\\EBOOT_01.30.elf, decriptado pelo launcher com o .rap da pessoa). {root} = pasta do port, {py} = Python do launcher, {game} = pasta do jogo. O launcher poe PYTHONUTF8=1, PORT_LLVM, PORT_MSVC (env.bat do MSVC portatil), PORT_NINJA e PORT_CMAKE em cada passo (core.step_env). A receita (T-162, lbp-merge) e um passo so: imprime 'ETAPA i/N <nome> (~X min)' para a barra e termina com 'RESULT: ok exe=<caminho> sha256=<hex>' ou 'RESULT: erro etapa=<nome> motivo=<frase>'; e retomavel (pula etapa feita). Enquanto a T-162 nao entra, o passo fica 'pendente' e o Preparar para antes de montar.",
+  "steps": [
+    {
+      "id": "montar",
+      "nome": "Gerar e compilar o LittleBigPlanet (lift PPU + SPU + build)",
+      "versao": "112",
+      "pendente": true,
+      "cmd": [
+        "{py}",
+        "{root}\\receita\\montar_trem.py",
+        "--elf",
+        "{root}\\work\\eboot\\EBOOT_01.30.elf",
+        "--jogo",
+        "{game}",
+        "--update",
+        "{update}",
+        "--raiz",
+        "{root}",
+        "--out",
+        "{root}\\build"
+      ],
+      "dica": "gera build\\LittleBigPlanet.exe (receita T-162: 7 etapas; le o ELF e o USRDIR do jogo da pessoa)",
+      "entradas": [
+        "receita/*.py",
+        "src/ps3recomp/tools/*.py",
+        "src/lbp-ps3/tools/*.py"
+      ]
+    }
+  ]
+}

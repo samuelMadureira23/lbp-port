@@ -1,0 +1,37 @@
+# nada do jogo entra neste repositorio / no game content in this repository
+*.pkg
+*.iso
+*.bin
+*.elf
+*.self
+*.sprx
+*.prx
+*.psarc
+*.farc
+*.edat
+*.sdat
+*.rap
+*.rif
+PARAM.SFO
+ICON0.PNG
+PIC*.PNG
+
+# gerado no PC de quem monta / generated on the builder's PC
+work/
+build/
+build-*/
+gen/
+user/
+dist/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.lib
+__pycache__/
+*.pyc
+
+.env*
+*.pem
+*.key
+port_settings.ini

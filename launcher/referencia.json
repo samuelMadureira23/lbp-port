@@ -1,0 +1,25 @@
+{
+  "_nota": "LBP1 (T-161): impressoes digitais (SHA-256) do jogo e do build de referencia. NAO e conteudo do jogo. O LittleBigPlanet digital americano (NPUA80472) com a atualizacao 01.30 instalada na mesma pasta (dev_hdd0/game/NPUA80472 do RPCS3). O launcher usa por dentro o caminho 'update' do All-Stars (chaves *112*): pasta do update = pasta do jogo.",
+  "title_id": "NPUA80472",
+  "content_id": "UP9000-NPUA80472_00-GLITTLEBIG000001",
+  "eboot_sha256": "fd66320de04ddbab0689163bfb77516638ae03404073415053fa12e3c18adc0f",
+  "elf_sha256": "686ad6a29d92cf71e7eca9a18765018580a0a3baa89e2f6b24c76c1a98c70ab9",
+  "elf112_sha256": "686ad6a29d92cf71e7eca9a18765018580a0a3baa89e2f6b24c76c1a98c70ab9",
+  "_nota_elf": "ELF da 01.30 (EBOOT.BIN NPDRM, licenca paga: so abre com o .rap da pessoa; selfdec revisao 0x01). Mesmo SHA no scripts/build.bat (base do port).",
+  "update_app_ver": "01.30",
+  "update_cumulativo": false,
+  "update_pkgs": [],
+  "update_pkgs_digital": [
+    {"version": "01.28", "size": 84965088, "sha1": "40fab8343156f4ef83b1256793248ec8b86ab399"},
+    {"version": "01.30", "size": 6843040, "sha1": "d7db6481f944a1e0304c6dbc21d26085c4d1a383"}
+  ],
+  "_nota_update_pkgs": "T-252 (02/12): os 2 pacotes da lista oficial da Sony (tpl/np/NPUA80472/NPUA80472-ver.xml, lida em 02/12 02:01) para a pasta digital sem a 01.30; tamanho e SHA-1 da lista. O baixado e conferido contra eles + rodape do PKG + o SHA-256 do ELF 01.30 (elf112_sha256) depois de decriptar com a licenca da pessoa.",
+  "exe_sha256": "f3118082b616f0ecaf0167a48aee65c053fb83afe863785d7d8faeafbfd6c472",
+  "exe112_sha256": "f3118082b616f0ecaf0167a48aee65c053fb83afe863785d7d8faeafbfd6c472",
+  "exe_reprodutivel": true,
+  "_nota_exe": "v0.1 (T-161): o exe e montado no PC da pessoa pela receita do trem; este e o SHA-256 do exe da montagem de referencia (lbp-ds2, kit de ensaio; trem 54, montada pelo lbp-merge em work/lbp-merge/rt54). Diferenca aqui e aviso de toolchain.",
+  "ps3recomp_commit": "fb85bf10",
+  "lbp_ps3_commit": "8043e6e",
+  "exe_label": "trem 54 (receita)",
+  "_trem": "trem 54 (02/12, 53 + salas F2): ps3recomp fb85bf10, lbp-ps3 8043e6e; mesmos commits e exe de receita/referencia.json (T-182 alinhou; este arquivo e o que o launcher e o kit/montar_pacote.py leem, o da receita e o que montar_trem.py confere)"
+}

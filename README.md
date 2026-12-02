@@ -1,0 +1,122 @@
+# LittleBigPlanet PC port
+
+**[Leia em português](README_PT.md)**
+
+An unofficial native Windows port of **LittleBigPlanet** (PS3), made by static recompilation with
+[ps3recomp](https://github.com/sp00nznet/ps3recomp). The game's PS3 code is translated to C/C++ and compiled for your
+PC; the PS3 system libraries are reimplemented. It is not an emulator.
+
+> ## Status: in development, pre-releases only
+> Expect bugs, missing features and changes between versions. Only part of the game has been tested.
+
+**This project distributes no game files.** You need your own copy of the game and your own license.
+
+## Requirements
+
+- Windows 10 or 11, 64-bit.
+- **Your own US digital copy of LittleBigPlanet (NPUA80472)**, installed in [RPCS3](https://rpcs3.net) together with its
+  license file (`.rap`). The launcher finds both by itself, or asks you to point to them.
+  **The disc version does not work**, not even as an ISO.
+- Game version 01.30. If yours does not have the update, PREPARE downloads the official one from Sony's servers.
+- Internet on the first run: the launcher downloads the build tools (a few GB) from their official sites.
+- About 2 GB of free RAM for each compiler running during the build. PREPARE shows the disk space needed.
+- For online play only: [Radmin VPN](https://www.radmin-vpn.com).
+
+Minimum hardware has **not been established**. The game runs at 30 fps (the PS3's rate; there is no 60 fps mode). That
+was measured on a PC with an RTX 5070 at 720p. Higher resolutions cost more, and 4K has not reached 30 fps in our
+measurements. Integrated graphics have not been properly tested.
+
+## How to install
+
+Downloads are on the [Releases](https://github.com/samuelMadureira23/lbp-port/releases) page, as pre-releases. If the
+page is empty, no package has been published yet.
+
+1. Extract the zip to a folder of your own (not inside OneDrive), for example `C:\Games\LBPPort`.
+2. Open **`LBP Launcher.exe`**. If Windows SmartScreen warns you, choose *More info* > *Run anyway*. If Python is
+   missing, the launcher asks to install the official one for your user only.
+3. Click **PREPARE**. It finds the game and the license, downloads the tools and builds the game on your PC. This is done
+   once and can take from several minutes to over half an hour. If the Microsoft C++ runtime prompt only blinks on the
+   taskbar, click it.
+4. Click **PLAY**.
+
+Your game folder is not changed. Saves are kept in `user\` inside the port's folder. **Quit from the game's menu**, not
+with the window's X.
+
+## Controls
+
+Xbox, DualShock and DualSense controllers work and can be remapped in the launcher. Default keyboard layout:
+
+| PS3 | Keyboard | PS3 | Keyboard |
+|---|---|---|---|
+| Move | W A S D | Right stick | Arrow keys |
+| ✕ | K or Space | ○ | L or Esc |
+| □ | J | △ | I |
+| R1 (grab) | O | L1 | U |
+| R2 | P | L2 | Y |
+| Start | Enter | Select | Backspace |
+
+In game: **F2** rooms (online), **F3** menu, **F9** fps counter, hold **Esc** to quit.
+
+## Online (experimental)
+
+Online play is an early experiment, over Radmin VPN, between two players.
+
+**Hosting needs room servers that are not included in the package**, so for now you cannot host with the download alone.
+
+1. Both players install the **same** package, run PREPARE, and play alone once until they reach the Pod.
+2. Both join the same Radmin VPN network.
+3. The host clicks PLAY and waits at the Pod.
+4. The friend clicks PLAY and, at the Pod, presses **F2** > **Find rooms**, picks the room and clicks **Join**. The game
+   closes and reopens, joining the host.
+5. Allow the game in Windows Firewall on both PCs (the prompt may open behind the game: Alt+Tab).
+6. The host presses ✕ to accept the join request.
+
+Tested so far: joining by IP between a PC and a virtual machine, and finding and requesting a room through F2. Joining
+through F2 until both players are in the Pod, two physical PCs and more than two players have **not** been tested.
+
+Full guide: [docs/COMO_JOGAR_ONLINE.txt](docs/COMO_JOGAR_ONLINE.txt) (Portuguese and English). Share your Radmin IP and
+network password only with people you know.
+
+## What has been tested
+
+The boot and intro, the Pod, the level map and the first level (*First Steps*). Finishing a level, the scoreboard, the
+return to the Pod and the next level opening were checked with a short test level. **The other levels have not been
+checked.**
+
+Not available in this version: DLC, mods, the trophy screen and automatic launcher updates.
+Game languages: English, Spanish, French and European Portuguese.
+
+## Known issues
+
+- Closing the window at the Pod can lose the introduction progress.
+- Occasional drops in frame rate; one long drop near the second story level is still unexplained.
+- Sometimes (about 1 run in 10 in our test) the King's face, the house and a sign in *First Steps* appear unpainted.
+- Score bubbles and the x2/x3/x4 multipliers flash as black shapes when collected.
+- Stickers swap for a few frames on the scoreboard.
+- Small visual differences, such as darker glass in the Pod.
+- The Firewall and Microsoft runtime prompts can be hidden behind other windows and look like a freeze.
+
+## Reporting problems
+
+In the launcher: *Advanced* > *Report a problem*. It creates a `.zip` with logs, without game files or your license.
+Attach it to an [Issue](https://github.com/samuelMadureira23/lbp-port/issues). See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## About this repository
+
+It holds the launcher and the build recipe. The source of the runtime and of the game project is
+shipped inside each release package (`src\`), with its own licenses.
+
+## Credits and license
+
+- [ps3recomp](https://github.com/sp00nznet/ps3recomp) by sp00nznet (MIT), the base of the runtime and recompiler.
+- [benjidotsh](https://github.com/benjidotsh) for LittleBigPlanet fixes and notes (`ps3recomp` fork and
+  `LittleBigRecomp`).
+
+The code in this repository is under the [MIT License](LICENSE). Third-party parts keep their own licenses.
+
+## Legal notice
+
+This is an unofficial fan project, not affiliated with, endorsed or sponsored by Sony Interactive Entertainment or Media
+Molecule. *LittleBigPlanet* and *PlayStation* are trademarks of their owners. No game files, firmware or licenses are
+distributed here. You need a copy of the game that you own; the build happens on your PC, from your files, for your use.
+Do not share the files produced by the build.

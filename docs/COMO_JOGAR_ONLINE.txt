@@ -1,0 +1,84 @@
+JOGAR COM UM AMIGO PELO RADMIN VPN - LITTLEBIGPLANET NO PC
+(English below)
+
+ANTES DE TUDO
+- Este modo é experimental: pode não funcionar. Mais de dois jogadores não foi testado.
+- Os dois precisam do MESMO pacote do port, já montado (PREPARAR feito), do jogo digital americano NPUA80472 na
+  versão 01.30 (o PREPARAR baixa a atualização oficial da Sony sozinho) e da própria licença (.rap).
+- Os dois precisam do Radmin VPN (site oficial, radmin-vpn.com) ligado e no MESMO grupo (rede).
+- O ANFITRIÃO é quem recebe o amigo. Só o PC dele tem o servidor de salas, que não vem neste pacote.
+- Na 1ª vez, o jogo mostra o contrato (EULA) e a Introdução antes do Pod, e ninguém entra no jogo de ninguém antes
+  disso. Por isso, cada um joga SOZINHO uma vez até chegar ao Pod (por exemplo à tarde, ou no dia anterior), e só
+  depois vocês combinam de jogar juntos.
+
+PASSO A PASSO
+1. Os dois abrem o Radmin VPN e conferem que um vê o outro na lista.
+2. O anfitrião clica em JOGAR. No PC dele, o launcher abre o servidor sozinho e depois o jogo. Ele espera no Pod.
+3. O amigo clica em JOGAR. Estando no Pod, aperta F2 > Procurar salas (entre na sala sempre a partir do Pod: o jogo
+   reabre).
+4. A sala do anfitrião aparece com o apelido dele. O amigo escolhe a sala e clica em Entrar. O jogo fecha e abre
+   de novo sozinho, já entrando no jogo do anfitrião.
+5. Na primeira vez, o Firewall do Windows pergunta sobre o LittleBigPlanet nos DOIS PCs: clique em "Permitir acesso"
+   (só se você confia em quem está no seu grupo do Radmin). O aviso pode abrir ATRÁS do jogo em tela cheia: aperte
+   Alt+Tab para achá-lo. Deixe marcado "Redes públicas" (o Radmin conta como rede pública no Windows).
+6. Aparece na tela do anfitrião um pedido de entrada. Ele tem cerca de 10 segundos para apertar X (Allow join).
+7. O anfitrião escolhe a fase no computador do Pod. O amigo vai junto.
+8. Para parar, saia pelo menu do jogo, não pelo X da janela: é o jeito recomendado.
+
+O apelido de cada um vem sozinho (o nome do seu usuário do Windows, ou "Jogador" e 4 números) e aparece no menu F2.
+
+SE NÃO DER CERTO
+- Procurar salas vazio? O aviso do Firewall pode estar atrás do jogo: aperte Alt+Tab e clique em Permitir acesso
+  (nos dois PCs). Depois procure de novo.
+- A sala não aparece em Procurar salas: confira o Radmin nos dois PCs e se o anfitrião está no Pod com o jogo aberto
+  pelo JOGAR. Para saber se é o Radmin ou o servidor, no PC do amigo abra o PowerShell e rode
+    Test-NetConnection <IP do anfitrião no Radmin> -Port 10061
+  False: o Radmin ou o servidor do anfitrião não está ligado. True: a rede está certa.
+- "Your request to join ... timed out": o pedido expirou. O amigo fecha o jogo, clica em JOGAR e procura de novo.
+- Outro erro: no launcher, Avançado > Relatar um problema, e mande o arquivo para quem lhe passou o pacote.
+
+Não passe o IP do Radmin nem a senha da rede a quem você não conhece.
+
+
+======================================================================
+
+PLAYING WITH A FRIEND OVER RADMIN VPN - LITTLEBIGPLANET ON PC (ENGLISH)
+
+BEFORE YOU START
+- This mode is experimental: it may not work. More than two players has not been tested.
+- Both of you need the SAME port package, already built (PREPARE done), the US digital game NPUA80472 at version
+  01.30 (PREPARE downloads Sony's official update by itself) and your own license (.rap).
+- Both of you need Radmin VPN (official site, radmin-vpn.com) turned on and in the SAME group (network).
+- The HOST is the one who receives the friend. Only the host's PC has the room server, which is not in this package.
+- The first time, the game shows the agreement (EULA) and the Introduction before the Pod, and nobody can join anyone
+  before that. So each of you plays ALONE once until you reach the Pod (for example in the afternoon, or the day
+  before), and only then do you meet to play together.
+
+STEP BY STEP
+1. Both open Radmin VPN and check that each one sees the other in the list.
+2. The host clicks PLAY. On the host's PC the launcher opens the server by itself and then the game. The host waits at
+   the Pod.
+3. The friend clicks PLAY. While at the Pod, they press F2 > Find rooms (always join a room from the Pod: the game
+   reopens).
+4. The host's room shows up with the host's nickname. The friend picks the room and clicks Join. The game closes and
+   opens again by itself, already joining the host's game.
+5. The first time, Windows Firewall asks about LittleBigPlanet on BOTH PCs: click "Allow access" (only if you trust
+   the people in your Radmin group). The prompt may open BEHIND the full-screen game: press Alt+Tab to find it. Leave
+   "Public networks" checked (Windows counts Radmin as a public network).
+6. A join request shows up on the host's screen. The host has about 10 seconds to press X (Allow join).
+7. The host picks the level on the Pod Computer. The friend comes along.
+8. To stop, quit from the game's menu, not with the window's X: that is the recommended way.
+
+Each nickname comes by itself (your Windows user name, or "Jogador" and 4 digits) and shows in the F2 menu.
+
+IF IT DOES NOT WORK
+- Find rooms is empty? The Firewall prompt may be behind the game: press Alt+Tab and click Allow access (on both PCs).
+  Then search again.
+- The room does not show up in Find rooms: check Radmin on both PCs and that the host is at the Pod with the game
+  opened through PLAY. To tell Radmin from the server, on the friend's PC open PowerShell and run
+    Test-NetConnection <host's Radmin IP> -Port 10061
+  False: Radmin or the host's server is not on. True: the network is fine.
+- "Your request to join ... timed out": the request expired. The friend closes the game, clicks PLAY and searches again.
+- Another error: in the launcher, Advanced > Report a problem, and send the file to whoever gave you the package.
+
+Do not give your Radmin IP or network password to people you do not know.

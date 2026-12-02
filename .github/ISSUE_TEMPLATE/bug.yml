@@ -1,0 +1,32 @@
+name: Problema / Bug
+description: Algo não funciona / Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nunca anexe arquivos do jogo, licenças (.rap) ou saves. / Never attach game files, licenses (.rap) or saves.
+  - type: input
+    id: version
+    attributes:
+      label: Versão do pacote / Package version
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: PC (Windows, CPU, GPU, RAM)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: O que aconteceu / What happened
+      description: O que você fazia, o que esperava e o que apareceu. / What you were doing, expected and saw.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Registros / Logs
+      description: Anexe o .zip de "Avançado > Relatar um problema". / Attach the .zip from "Advanced > Report a problem".

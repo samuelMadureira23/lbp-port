@@ -1,0 +1,7 @@
+{
+  "_nota": "LBP1 v0.1 (T-161): sem repositorio de atualizacao (o usuario manda o zip direto ao amigo; sem GitHub). Para ligar o botao 'Procurar atualizacoes' depois, ponha 'repo' = dono/nome ou [atualizacao] repositorio no port_settings.ini.",
+  "version": "0.1.0",
+  "repo": "",
+  "asset": "LBPPort_kit_v{version}.zip",
+  "sums": "SHA256SUMS.txt"
+}

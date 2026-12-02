@@ -1,0 +1,28 @@
+{
+ "_doc": "T-162/T-171/T-174/T-176/T-181: SHA-256 das saidas da receita (PYTHONUTF8=1) no PC de referencia (trem 54, 02/12: 53 + salas F2 do lbp-online, so runtime; lift/arvore/nativos iguais ao 53). lift_ppu/arvore_spu/nativo_* diferentes = erro (ferramenta ou entrada); exe diferente = aviso (toolchain). nativo_spl = com os lacos da T-098 (--lacos, fora do git); sem eles vale nativo_spl_sem_lacos e o exe difere.",
+ "trem": "54",
+ "ps3recomp": "fb85bf10",
+ "lbp-ps3": "8043e6e",
+ "lift_ppu": "0a925323f09a270a74916b61c84326b3a1e8bb18d1eb1f4bf93ecdeea38eadfe",
+ "arvore_spu": "46bece93c8016fde19bae1b44e29f74cfc0350e3e653995757b5a768754b7199",
+ "nativo_ss": "7b3e657d4028cdcee214ee4911cd17281af7a94dbc58a591d4affefa9ec7ed20",
+ "nativo_rbgp": "f5179cfe85d699bd5d0c0373ca8e3eb3e4c5d5db4dea53f5f552ab03a7f0f87c",
+ "nativo_rs": "3777ee769100d5563b095df4b93575082fab34f3bb3bdadfe87a2b6714664caf",
+ "nativo_pbu": "ad938ec14d4b0a8a5f5faabb2e65b07ecb3e567b054533eeef2c02ef7820e303",
+ "nativo_rsv": "bd33f0e41364468aeea28e667c3567ea9a8dbefbc49502605724c2ecf398490d",
+ "nativo_ep": "66691c6065891ee2c7fb1a3d706c180d347214c31ae31e7542bbdc38a4c64070",
+ "lacos_spluid": "494e3e91bc1531a21abd20a544f4203d7ecd0cf2e5ea67d79adb9786471fd31e",
+ "nativo_spl": "c8c6a4c79b1870ed9e326a84011e658b84ccb789ce384f9cc42e32cf752045c1",
+ "nativo_spl_sem_lacos": "271742222acf7b7938af4f18e55937caab4b2a2567ee1ce85c53826e885d9693",
+ "exe": "f3118082b616f0ecaf0167a48aee65c053fb83afe863785d7d8faeafbfd6c472",
+ "toolchain": "clang 23.1.3 (LLVM do sistema), MSVC 14.51 + SDK 10.0.26100 (vcvars64 do VS 18), CMake 4.4.4, Ninja 1.13.2, Python 3.11.9",
+ "tempo_s": {
+  "conferir": 0,
+  "lift_ppu": 85,
+  "spu_base": 35,
+  "nativos": 2,
+  "arvore_spu": 38,
+  "configurar": 5,
+  "compilar": 320
+ }
+}
