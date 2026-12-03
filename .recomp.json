@@ -1,0 +1,13 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "LittleBigPlanet",
+  "system": "PS3",
+  "type": "recomp",
+  "status": "playable",
+  "targets": ["Windows"],
+  "toolchain": "Ps3recomp",
+  "approach": "Static recompilation of the PS3 EBOOT to native x64, with a native D3D12 renderer and a launcher that builds the port from your own copy of the game. Online play over a virtual LAN with in-game rooms (F2).",
+  "original": {"region": "US", "revision": "01.30 update", "serial": "NPUA80472"},
+  "links": ["https://github.com/samuelMadureira23/lbp-port/releases"],
+  "notes": "Work in progress. You need your own copy of the US digital game (NPUA80472) with its license and the official 01.30 update; the disc (BCUS98148) is not supported. No game files are distributed."
+}
