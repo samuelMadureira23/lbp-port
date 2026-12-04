@@ -23,10 +23,13 @@ PC; the PS3 system libraries are reimplemented. It is not an emulator.
 ## Requirements
 
 - Windows 10 or 11, 64-bit.
-- **Your own US digital copy of LittleBigPlanet (NPUA80472)**, installed in [RPCS3](https://rpcs3.net) together with its
-  license file (`.rap`). The launcher finds both by itself, or asks you to point to them.
-  **The disc version does not work**, not even as an ISO.
-- Game version 01.30. If yours does not have the update, PREPARE downloads the official one from Sony's servers.
+- **Your own US digital copy of LittleBigPlanet (NPUA80472)**: your own PSN `.pkg` and **your own license** (the `.rap`
+  file or its code). The launcher installs the PKG by itself. It only uses what you provide; it never downloads, creates
+  or bypasses a license, and the license never leaves your PC. **The disc version does not work**, not even as an ISO.
+- The launcher updates the game to 01.30 by itself, from Sony's official server.
+- Nothing else to decrypt the game: the launcher decrypts your EBOOT.BIN by itself and keeps it only if its SHA-256
+  matches. **You do not need RPCS3 or the PS3 firmware.** (If the game is already installed in RPCS3, the launcher can
+  also find it and its license there.)
 - Internet on the first run: the launcher downloads the build tools (a few GB) from their official sites.
 - About 2 GB of free RAM for each compiler running during the build. PREPARE shows the disk space needed.
 - For online play only: [Radmin VPN](https://www.radmin-vpn.com).
