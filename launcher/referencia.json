@@ -10,16 +10,24 @@
   "update_cumulativo": false,
   "update_pkgs": [],
   "update_pkgs_digital": [
-    {"version": "01.28", "size": 84965088, "sha1": "40fab8343156f4ef83b1256793248ec8b86ab399"},
-    {"version": "01.30", "size": 6843040, "sha1": "d7db6481f944a1e0304c6dbc21d26085c4d1a383"}
+    {
+      "version": "01.28",
+      "size": 84965088,
+      "sha1": "40fab8343156f4ef83b1256793248ec8b86ab399"
+    },
+    {
+      "version": "01.30",
+      "size": 6843040,
+      "sha1": "d7db6481f944a1e0304c6dbc21d26085c4d1a383"
+    }
   ],
   "_nota_update_pkgs": "T-252 (02/12): os 2 pacotes da lista oficial da Sony (tpl/np/NPUA80472/NPUA80472-ver.xml, lida em 02/12 02:01) para a pasta digital sem a 01.30; tamanho e SHA-1 da lista. O baixado e conferido contra eles + rodape do PKG + o SHA-256 do ELF 01.30 (elf112_sha256) depois de decriptar com a licenca da pessoa.",
-  "exe_sha256": "f3118082b616f0ecaf0167a48aee65c053fb83afe863785d7d8faeafbfd6c472",
-  "exe112_sha256": "f3118082b616f0ecaf0167a48aee65c053fb83afe863785d7d8faeafbfd6c472",
+  "exe_sha256": "e6d181b23a3dcd029750e45b11202eeed85470cf02d635b32a070a9b3b91c027",
+  "exe112_sha256": "e6d181b23a3dcd029750e45b11202eeed85470cf02d635b32a070a9b3b91c027",
   "exe_reprodutivel": true,
-  "_nota_exe": "v0.1 (T-161): o exe e montado no PC da pessoa pela receita do trem; este e o SHA-256 do exe da montagem de referencia (lbp-ds2, kit de ensaio; trem 54, montada pelo lbp-merge em work/lbp-merge/rt54). Diferenca aqui e aviso de toolchain.",
-  "ps3recomp_commit": "fb85bf10",
-  "lbp_ps3_commit": "8043e6e",
-  "exe_label": "trem 54 (receita)",
-  "_trem": "trem 54 (02/12, 53 + salas F2): ps3recomp fb85bf10, lbp-ps3 8043e6e; mesmos commits e exe de receita/referencia.json (T-182 alinhou; este arquivo e o que o launcher e o kit/montar_pacote.py leem, o da receita e o que montar_trem.py confere)"
+  "_nota_exe": "v0.1.2 (T-303): exe da montagem de referencia do trem 58 (lbp-merge, work/lbp-merge/rt58, receita limpa)",
+  "ps3recomp_commit": "87368b49",
+  "lbp_ps3_commit": "534d4b2",
+  "exe_label": "trem 58 (receita)",
+  "_trem": "trem 58 (03/12, v0.1.2: 57 + T-216/T-232 fita que pisca preta, RSX_DISP_TEX=1 e RSX_RT_WB=1 por padrao): ps3recomp 87368b49, lbp-ps3 534d4b2, exe e6d181b2"
 }

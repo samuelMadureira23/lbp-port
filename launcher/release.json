@@ -1,7 +1,7 @@
 {
-  "_nota": "LBP1 v0.1 (T-161): sem repositorio de atualizacao (o usuario manda o zip direto ao amigo; sem GitHub). Para ligar o botao 'Procurar atualizacoes' depois, ponha 'repo' = dono/nome ou [atualizacao] repositorio no port_settings.ini.",
-  "version": "0.1.0",
-  "repo": "",
+  "_nota": "LBP1 (T-283): releases normais no GitHub samuelMadureira23/lbp-port (como o All-Stars; pre-release so para -expN). O launcher le a lista de releases ao abrir e em Procurar atualizacoes (rascunho e tag -exp nao). Trocar o repositorio: 'repo' aqui ou [atualizacao] repositorio no port_settings.ini.",
+  "version": "0.1.2",
+  "repo": "samuelMadureira23/lbp-port",
   "asset": "LBPPort_kit_v{version}.zip",
   "sums": "SHA256SUMS.txt"
 }

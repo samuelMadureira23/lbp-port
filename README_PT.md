@@ -6,8 +6,17 @@ Port não oficial e nativo para Windows do **LittleBigPlanet** (PS3), feito por 
 [ps3recomp](https://github.com/sp00nznet/ps3recomp). O código do jogo de PS3 é traduzido para C/C++ e compilado para o
 seu PC; as bibliotecas do sistema do PS3 são reescritas. Não é um emulador.
 
-> ## Estado: em desenvolvimento, só pré-releases
-> Espere erros, recursos faltando e mudanças entre versões. Só parte do jogo foi testada.
+> ## Estado: em desenvolvimento
+> Jogável, com versões publicadas regularmente. Espere erros, recursos faltando e mudanças entre versões. Só parte do
+> jogo foi testada. Veja o [CHANGELOG](CHANGELOG.md).
+
+<p align="center">
+  <img src="docs/img/pod.jpg" width="49%" alt="O Pod">
+  <img src="docs/img/first_steps.jpg" width="49%" alt="First Steps">
+  <img src="docs/img/planetas.jpg" width="49%" alt="Escolhendo o planeta">
+  <img src="docs/img/mapa.jpg" width="49%" alt="Mapa de fases">
+</p>
+<p align="center"><sub>Imagens do port rodando no PC (1280x720).</sub></p>
 
 **Este projeto não distribui nenhum arquivo do jogo.** Você precisa da sua própria cópia e da sua própria licença.
 
@@ -28,8 +37,7 @@ Placa de vídeo integrada não foi testada direito.
 
 ## Como instalar
 
-Os downloads ficam na página de [Releases](https://github.com/samuelMadureira23/lbp-port/releases), como pré-releases.
-Se a página estiver vazia, ainda não há pacote publicado.
+Baixe o zip da [versão mais recente](https://github.com/samuelMadureira23/lbp-port/releases/latest).
 
 1. Extraia o zip numa pasta sua (fora do OneDrive), por exemplo `C:\Jogos\LBPPort`.
 2. Abra **`LBP Launcher.exe`**. Se o Windows avisar que protegeu o computador, clique em *Mais informações* >
@@ -82,8 +90,15 @@ quem você conhece.
 O início e a introdução, o Pod, o mapa de fases e a primeira fase (*First Steps*). Terminar uma fase, o placar, a volta
 ao Pod e a abertura da seguinte foram conferidos numa fase curta de teste. **As outras fases não foram conferidas.**
 
-Fora desta versão: DLC, mods, tela de troféus e atualização automática do launcher.
+Fora desta versão: DLC, mods e tela de troféus.
 Idiomas do jogo: inglês, espanhol, francês e português de Portugal (não há português do Brasil).
+
+## Atualizações
+
+A partir da v0.1.1, o launcher procura versão nova neste repositório toda vez que abre, e também quando você pede em
+*Avançado* > *Procurar atualizações*. Ele sempre pergunta antes de atualizar; baixa o zip, confere o SHA-256, mantém
+saves e configurações e reabre. Depois o jogo é montado de novo uma vez no PREPARAR. A v0.1.0 não se atualiza sozinha:
+baixe a versão mais recente à mão.
 
 ## Problemas conhecidos
 
@@ -91,7 +106,7 @@ Idiomas do jogo: inglês, espanhol, francês e português de Portugal (não há 
 - Quedas pontuais de fps; uma queda longa perto da segunda fase da história ainda não tem explicação.
 - Às vezes (cerca de 1 em 10 execuções no nosso teste) o rosto do Rei, a casa e uma placa de *First Steps* aparecem sem
   pintura.
-- Bolhas de pontos e os multiplicadores x2/x3/x4 piscam como silhueta preta ao coletar.
+- O brilho ao pegar bolhas de pontos sai mais claro e mais azul que no PS3.
 - Adesivos trocam por alguns quadros no placar.
 - Pequenas diferenças visuais, como o vidro do Pod mais escuro.
 - Os avisos do Firewall e do runtime da Microsoft podem ficar atrás de outras janelas e parecer travamento.

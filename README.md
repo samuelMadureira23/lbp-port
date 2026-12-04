@@ -6,8 +6,17 @@ An unofficial native Windows port of **LittleBigPlanet** (PS3), made by static r
 [ps3recomp](https://github.com/sp00nznet/ps3recomp). The game's PS3 code is translated to C/C++ and compiled for your
 PC; the PS3 system libraries are reimplemented. It is not an emulator.
 
-> ## Status: in development, pre-releases only
-> Expect bugs, missing features and changes between versions. Only part of the game has been tested.
+> ## Status: in development
+> Playable, with regular releases. Expect bugs, missing features and changes between versions. Only part of the game
+> has been tested. See the [CHANGELOG](CHANGELOG.md).
+
+<p align="center">
+  <img src="docs/img/pod.jpg" width="49%" alt="The Pod">
+  <img src="docs/img/first_steps.jpg" width="49%" alt="First Steps">
+  <img src="docs/img/planetas.jpg" width="49%" alt="Choosing a planet">
+  <img src="docs/img/mapa.jpg" width="49%" alt="Level map">
+</p>
+<p align="center"><sub>Screenshots of the port running on PC (1280x720).</sub></p>
 
 **This project distributes no game files.** You need your own copy of the game and your own license.
 
@@ -28,8 +37,7 @@ measurements. Integrated graphics have not been properly tested.
 
 ## How to install
 
-Downloads are on the [Releases](https://github.com/samuelMadureira23/lbp-port/releases) page, as pre-releases. If the
-page is empty, no package has been published yet.
+Download the zip from the [latest release](https://github.com/samuelMadureira23/lbp-port/releases/latest).
 
 1. Extract the zip to a folder of your own (not inside OneDrive), for example `C:\Games\LBPPort`.
 2. Open **`LBP Launcher.exe`**. If Windows SmartScreen warns you, choose *More info* > *Run anyway*. If Python is
@@ -83,7 +91,14 @@ The boot and intro, the Pod, the level map and the first level (*First Steps*). 
 return to the Pod and the next level opening were checked with a short test level. **The other levels have not been
 checked.**
 
-Not available in this version: DLC, mods, the trophy screen and automatic launcher updates.
+Not available in this version: DLC, mods and the trophy screen.
+
+## Updates
+
+From v0.1.1 on, the launcher checks this repository for a new release each time it opens, and also on demand in
+*Advanced* > *Check for updates*. It always asks before updating; it downloads the zip, checks its SHA-256, keeps your
+saves and settings, and reopens. The game is then rebuilt once with PREPARE. v0.1.0 cannot update itself: download the
+latest release by hand.
 Game languages: English, Spanish, French and European Portuguese.
 
 ## Known issues
@@ -91,7 +106,7 @@ Game languages: English, Spanish, French and European Portuguese.
 - Closing the window at the Pod can lose the introduction progress.
 - Occasional drops in frame rate; one long drop near the second story level is still unexplained.
 - Sometimes (about 1 run in 10 in our test) the King's face, the house and a sign in *First Steps* appear unpainted.
-- Score bubbles and the x2/x3/x4 multipliers flash as black shapes when collected.
+- The glow when collecting score bubbles is brighter and bluer than on the PS3.
 - Stickers swap for a few frames on the scoreboard.
 - Small visual differences, such as darker glass in the Pod.
 - The Firewall and Microsoft runtime prompts can be hidden behind other windows and look like a freeze.

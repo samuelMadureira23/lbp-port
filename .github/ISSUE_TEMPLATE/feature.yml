@@ -1,0 +1,18 @@
+name: Sugestão / Feature request
+description: Uma ideia para o port / An idea for the port
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: O que você sugere / What do you suggest
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Por que ajudaria / Why it would help
+  - type: input
+    id: version
+    attributes:
+      label: Versão do pacote (se usa o port) / Package version (if you use the port)

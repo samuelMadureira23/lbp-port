@@ -1,7 +1,8 @@
 """Procurar atualizacoes pelo launcher (T-411; T-432: para qualquer pessoa, pelo GitHub Releases).
 
 Modo publico (padrao):
-  1. le a ultima release de <api>/repos/<repositorio>/releases/latest (API publica do GitHub, sem login);
+  1. le a release mais nova de <api>/repos/<repositorio>/releases?per_page=10 (API publica do GitHub, sem login;
+     pre-release vale, rascunho e tag -exp no canal Normal nao; se a lista falhar, /releases/latest);
   2. se a tag (vX.Y.Z) e mais nova que a versao instalada (launcher/release.json), pega o anexo
      LBPPort_kit_vX.Y.Z.zip e a lista SHA256SUMS.txt publicada na MESMA release;
   3. baixa o zip, confere o SHA-256 contra a lista e so entao extrai por cima desta pasta, tirando a pasta do topo;
@@ -565,12 +566,41 @@ def latest_release(api, repo, opener=urlopen, timeout=10, web=None, chan="normal
         web = WEB
     if chan == "experimental":
         return _newest_release(api, repo, opener, timeout, web)
+    # T-283: as releases do LBP saem como pre-release, e /releases/latest nao devolve pre-release (404). O canal Normal le
+    # a lista (sem rascunho, sem tag -exp); so se a lista falhar (404, servidor de teste sem ela) volta ao /latest.
+    try:
+        with _open(opener, f"{api}/repos/{repo}/releases?per_page=10", timeout) as r:
+            listing = json.loads(r.read().decode("utf-8", errors="replace"))
+        rel = _pick_release(listing, exp=False)
+        if rel is not None:
+            return rel
+        if web:                   # T-284: a lista da API veio [] com a pre-release publicada (o GitHub demora a indexar)
+            try:
+                return latest_release_web(repo, web, opener=opener, timeout=timeout, atom=True, exp=False)
+            except (OSError, ValueError, http.client.HTTPException):
+                pass
+    except urllib.error.HTTPError as e:
+        if web and e.code in (403, 429, 500, 502, 503, 504):
+            try:
+                return latest_release_web(repo, web, opener=opener, timeout=timeout, atom=True, exp=False)
+            except (OSError, ValueError):
+                try:
+                    return latest_release_web(repo, web, opener=opener, timeout=timeout)
+                except (OSError, ValueError):
+                    raise e from None
+    except (OSError, ValueError, http.client.HTTPException):
+        pass
     try:
         with _open(opener, f"{api}/repos/{repo}/releases/latest", timeout) as r:
             data = json.loads(r.read().decode("utf-8", errors="replace"))
     except urllib.error.HTTPError as e:
-        if not web or e.code not in (403, 429, 500, 502, 503, 504):
+        if not web or e.code not in (403, 404, 429, 500, 502, 503, 504):
             raise
+        try:              # T-284: 404 = so ha pre-release; o feed atom lista a tag mesmo quando a API ainda nao
+            return latest_release_web(repo, web, opener=opener, timeout=timeout, atom=True, exp=False)
+        except (OSError, ValueError, http.client.HTTPException):
+            if e.code == 404:
+                raise e from None
         try:
             return latest_release_web(repo, web, opener=opener, timeout=timeout)
         except (OSError, ValueError):
@@ -598,6 +628,20 @@ def _newest_release(api, repo, opener, timeout, web):
                 return latest_release_web(repo, web, opener=opener, timeout=timeout)
             except (OSError, ValueError):
                 raise e from None
+    best = _pick_release(data, exp=True)
+    if best is None and web:          # T-284: lista [] com release publicada -> o feed atom
+        try:
+            return latest_release_web(repo, web, opener=opener, timeout=timeout, atom=True)
+        except (OSError, ValueError, http.client.HTTPException):
+            pass
+    if best is None:
+        raise ValueError("resposta estranha do GitHub (nenhuma release)")
+    return best
+
+
+def _pick_release(data, exp=True):
+    """A mais nova (por versao) da lista /releases que nao e rascunho; exp=False tambem pula as tags -exp (canal Normal).
+    Pre-release do GitHub (sem -exp) vale nos dois canais: e assim que o LBP publica (T-283). None se nao houver."""
     best = None
     for rel in data if isinstance(data, list) else []:
         if not isinstance(rel, dict) or rel.get("draft"):
@@ -606,11 +650,11 @@ def _newest_release(api, repo, opener, timeout, web):
             v = parse_version(rel.get("tag_name", ""))
         except ValueError:
             continue
+        if not exp and getattr(v, "pre", None) is not None:
+            continue
         if best is None or v > best[0]:
             best = (v, rel)
-    if best is None:
-        raise ValueError("resposta estranha do GitHub (nenhuma release)")
-    return best[1]
+    return None if best is None else best[1]
 
 
 def _web_release(tag, repo, web):
@@ -622,13 +666,15 @@ def _web_release(tag, repo, web):
         {"name": SUMS_NAME, "size": 0, "browser_download_url": f"{base}/{SUMS_NAME}"}]}
 
 
-def latest_release_web(repo, web=WEB, opener=urlopen, timeout=10, atom=False):
+def latest_release_web(repo, web=WEB, opener=urlopen, timeout=10, atom=False, exp=True):
     """Plano B (T-511): github.com/<repo>/releases/latest redireciona para .../releases/tag/vX.Y.Z, sem passar pela API
     (que limita 60 consultas por hora por endereco). Monta os anexos pelo nome fixo da release; o SHA256SUMS confere."""
     if atom:                      # T-656: o feed lista tambem os pre-lancamentos
         with _open(opener, f"{web}/{repo}/releases.atom", timeout, gh=False) as r:
             text = r.read().decode("utf-8", errors="replace")
         tags = re.findall(r"/releases/tag/(v?\d+\.\d+\.\d+(?:-exp\d*)?)[\"<]", text)
+        if not exp:               # T-283: canal Normal pula so as -exp (pre-release sem -exp vale)
+            tags = [t for t in tags if getattr(parse_version(t), "pre", None) is None]
         if not tags:
             raise ValueError("o GitHub não mostrou as versões")
         return _web_release(max(tags, key=parse_version), repo, web)
@@ -1289,15 +1335,27 @@ def test_connection(root=core.ROOT, opener=urlopen, ini=None, timeout=8, resolve
         return False, lines, explain(e)
     rel, skew = None, None
     try:
-        with _open(opener, f"{api}/repos/{repo}/releases/latest", timeout) as r:
-            hdr = r.headers if getattr(r, "headers", None) is not None else {}
-            remaining = hdr.get("X-RateLimit-Remaining")
-            date = hdr.get("Date")
-            rel = json.loads(r.read().decode("utf-8", errors="replace"))
-        if not isinstance(rel, dict) or "tag_name" not in rel:
+        for url in (f"{api}/repos/{repo}/releases?per_page=10", f"{api}/repos/{repo}/releases/latest"):
+            try:                  # T-283: a lista conta pre-release; sem lista (404, servidor de teste), o /latest
+                with _open(opener, url, timeout) as r:
+                    hdr = r.headers if getattr(r, "headers", None) is not None else {}
+                    remaining = hdr.get("X-RateLimit-Remaining")
+                    date = hdr.get("Date")
+                    data = json.loads(r.read().decode("utf-8", errors="replace"))
+            except urllib.error.HTTPError as e:
+                if e.code != 404 or url.endswith("/latest"):
+                    raise
+                continue
+            rel = _pick_release(data, exp=False) if isinstance(data, list) else data
+            break
+        if isinstance(data, list) and rel is None and api == GITHUB_API:
+            add(True, "API do GitHub respondeu, ainda sem a lista de versões (o plano B abaixo procura)" +   # T-284
+                (f" (consultas restantes nesta hora: {remaining})" if remaining else ""))
+        elif not isinstance(rel, dict) or "tag_name" not in rel:
             raise ValueError("resposta sem tag_name")
-        add(True, f"API do GitHub respondeu: última versão {rel['tag_name']}" +
-            (f" (consultas restantes nesta hora: {remaining})" if remaining else ""))
+        else:
+            add(True, f"API do GitHub respondeu: última versão {rel['tag_name']}" +
+                (f" (consultas restantes nesta hora: {remaining})" if remaining else ""))
         if date:
             try:
                 skew = abs((now() - email.utils.parsedate_to_datetime(date)).total_seconds())
@@ -1310,7 +1368,10 @@ def test_connection(root=core.ROOT, opener=urlopen, ini=None, timeout=8, resolve
             lines.append("DICA  " + M_CLOCK)
     if api == GITHUB_API:
         try:
-            alt = latest_release_web(repo, WEB, opener=opener, timeout=timeout)
+            try:          # T-284: o atom ve pre-release; o /releases/latest do site nao
+                alt = latest_release_web(repo, WEB, opener=opener, timeout=timeout, atom=True, exp=False)
+            except (OSError, ValueError, http.client.HTTPException):
+                alt = latest_release_web(repo, WEB, opener=opener, timeout=timeout)
             add(True, f"plano B (github.com) respondeu: última versão {alt['tag_name']}")
             rel = rel or alt
         except (OSError, ValueError, http.client.HTTPException) as e:

@@ -553,11 +553,19 @@ GAME_DIR_WRONG = ("Esta pasta não é a do LittleBigPlanet digital (NPUA80472). 
                   "(com PARAM.SFO e USRDIR\\EBOOT.BIN dentro).")
 
 
+# T-280: a janela tem ciclos (widgets <-> master, callbacks) e as threads de trabalho a seguram; se o coletor de ciclos
+# do Python roda numa dessas threads, ele apaga o interpretador Tcl fora da thread que o criou e o processo morre com
+# "Tcl_AsyncDelete: async handler deleted by the wrong thread". Guardar toda janela aqui faz o Tcl so ser apagado na
+# saida, na thread principal. No launcher de verdade ha uma janela so: nada muda; nos testes, cada Launcher() fica.
+_JANELAS = []
+
+
 class Launcher(tk.Tk):
     TICK_S = 2                   # T-236: o tempo decorrido anda mesmo sem linha nova da montagem
 
     def __init__(self):
         super().__init__()
+        _JANELAS.append(self)                      # T-280
         self.title(t("LittleBigPlanet — port para PC"))
         self._icon_set = False
         self.set_window_icon()                        # T-182: user\lbp.ico ou, sem ele, o icone do exe (build\port_icon.ico)
