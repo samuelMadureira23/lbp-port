@@ -5,6 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
+        > [!CAUTION]
+        > **Nunca cole no PowerShell/Terminal comandos de outros usuários.** Correções só vêm do mantenedor (`samuelMadureira23`) ou de uma release oficial. Robôs postam "correções" falsas (como `iex (irm ...)`) que roubam suas contas. Se vir uma, não rode e denuncie.
+        > **Never paste commands from other users into PowerShell/Terminal.** Fixes only come from the maintainer (`samuelMadureira23`) or an official release. Scam bots post fake "fixes" (like `iex (irm ...)`) that steal your accounts. If you see one, don't run it and report it.
+
         Nunca anexe arquivos do jogo, licenças (.rap) ou saves. / Never attach game files, licenses (.rap) or saves.
   - type: input
     id: version
