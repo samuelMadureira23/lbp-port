@@ -2,6 +2,11 @@ name: Sugestão / Feature request
 description: Uma ideia para o port / An idea for the port
 labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!CAUTION]
+        > **Nunca cole comandos de outros usuários no PowerShell/Terminal.** Correções só vêm do mantenedor (`samuelMadureira23`) ou de uma release oficial. / **Never paste commands from other users into PowerShell/Terminal.** Fixes only come from the maintainer or an official release.
   - type: textarea
     id: idea
     attributes:
