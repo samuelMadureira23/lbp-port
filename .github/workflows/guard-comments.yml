@@ -1,0 +1,87 @@
+name: Guard against malicious comments
+# Removes content from non-maintainers that contains commands to paste or risky download links, in issues,
+# issue/PR comments, PR review comments, pull requests and Discussions. Added after a malware comment on #28 (2026-12-08).
+on:
+  issue_comment:
+    types: [created, edited]
+  issues:
+    types: [opened, edited]
+  pull_request_target:
+    types: [opened, edited]
+  pull_request_review_comment:
+    types: [created, edited]
+  discussion:
+    types: [created, edited]
+  discussion_comment:
+    types: [created, edited]
+permissions:
+  issues: write
+  pull-requests: write
+  discussions: write
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    if: github.event.sender.type != 'Bot'
+    steps:
+      # Never checks out or runs code from the event: it only reads the text of the payload.
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const TRUSTED = ['OWNER', 'MEMBER', 'COLLABORATOR'];
+            const PATTERNS = [
+              [/\biex\b/i, 'iex'],
+              [/\birm\b/i, 'irm'],
+              [/\biwr\b/i, 'iwr'],
+              [/invoke-(expression|webrequest|restmethod)/i, 'Invoke-*'],
+              [/downloadstring|downloadfile|frombase64string/i, 'download/base64'],
+              [/powershell(\.exe)?[^\n]{0,40}\s-(e|ec|enc|encodedcommand)\b/i, 'powershell -enc'],
+              [/\bmshta\b|\bcertutil\b[^\n]*-urlcache|\bbitsadmin\b|\bregsvr32\b|\brundll32\b/i, 'LOLBin'],
+              [/\b(curl|wget)\b[^\n]*\|\s*(sudo\s+)?(ba|z)?sh\b/i, 'curl | sh'],
+              [/start-process[^\n]*http/i, 'Start-Process url'],
+              [/(win\s*\+\s*r|win\s*\+\s*x)[^\n]{0,80}(paste|ctrl\s*\+\s*v)/i, 'paste in Run'],
+              [/https?:\/\/(bit\.ly|tinyurl\.com|t\.co|is\.gd|cutt\.ly|rebrand\.ly|shorturl\.at|rb\.gy)\//i, 'short link'],
+              [/https?:\/\/[^\/\s)\]]+\.(sbs|top|xyz|click|cfd|shop|icu|zip|mov)(?=[\/\s)\]:]|$)/i, 'risky domain'],
+              [/(mediafire|mega\.nz|gofile\.io|anonfiles|pixeldrain|dropbox\.com)[^\s]*\.(exe|zip|rar|7z|msi|bat|ps1|scr)\b/i, 'download host'],
+            ];
+            const check = t => { for (const [re, n] of PATTERNS) if (re.test(t || '')) return n; return null; };
+            const ev = context.eventName, p = context.payload;
+            const item = p.comment || p.pull_request || p.discussion || p.issue;
+            if (!item || TRUSTED.includes(item.author_association)) return;
+            const hit = check(item.body) || check(item.title);
+            if (!hit) return;
+            const { owner, repo } = context.repo;
+            const who = item.user.login;
+            const kind = p.comment ? 'comment' : (p.pull_request ? 'pull request' : (p.discussion ? 'discussion' : 'post'));
+            core.warning(`Removed ${kind} from ${who} (event ${ev}, rule: ${hit})`);
+            const note = [
+              `⚠️ A ${kind} by @${who} was **removed automatically** because it contained a command to paste or a risky download link (rule: ${hit}).`,
+              '',
+              '**Never paste commands from other users into PowerShell/Terminal.** Fixes for this project only come from the maintainer or an official release. If you already ran something, disconnect the PC, reinstall Windows (or run Microsoft Defender Offline) and change your passwords from another device.',
+              '',
+              'If this was a mistake, the maintainer will restore it.',
+            ].join('\n');
+            const removed = '_[Content removed automatically: it contained a command or a risky link.]_';
+            if (ev === 'discussion' || ev === 'discussion_comment') {
+              const node = ev === 'discussion_comment' ? p.comment.node_id : p.discussion.node_id;
+              if (ev === 'discussion_comment') {
+                await github.graphql('mutation($id:ID!){deleteDiscussionComment(input:{id:$id}){clientMutationId}}', { id: node });
+              } else {
+                await github.graphql('mutation($id:ID!,$b:String!){updateDiscussion(input:{discussionId:$id,body:$b}){clientMutationId}}', { id: node, b: removed });
+                await github.graphql('mutation($id:ID!){lockLockable(input:{lockableId:$id,lockReason:SPAM}){clientMutationId}}', { id: node });
+              }
+              await github.graphql('mutation($id:ID!,$b:String!){addDiscussionComment(input:{discussionId:$id,body:$b}){clientMutationId}}', { id: p.discussion.node_id, b: note });
+              return;
+            }
+            const number = (p.issue || p.pull_request).number;
+            if (ev === 'issue_comment') {
+              await github.rest.issues.deleteComment({ owner, repo, comment_id: item.id });
+            } else if (ev === 'pull_request_review_comment') {
+              await github.rest.pulls.deleteReviewComment({ owner, repo, comment_id: item.id });
+            } else if (ev === 'pull_request_target') {
+              await github.rest.pulls.update({ owner, repo, pull_number: number, state: 'closed', body: removed });
+              await github.rest.issues.lock({ owner, repo, issue_number: number, lock_reason: 'spam' });
+            } else {
+              await github.rest.issues.update({ owner, repo, issue_number: number, state: 'closed', body: removed });
+              await github.rest.issues.lock({ owner, repo, issue_number: number, lock_reason: 'spam' });
+            }
+            await github.rest.issues.createComment({ owner, repo, issue_number: number, body: note });
