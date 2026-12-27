@@ -25,7 +25,10 @@ seu PC; as bibliotecas do sistema do PS3 são reescritas. Não é um emulador.
 - Windows 10 ou 11, 64 bits.
 - **A sua cópia digital americana do LittleBigPlanet (NPUA80472)**: o seu `.pkg` da PSN e **a sua licença** (o arquivo
   `.rap` ou o código dele). O launcher instala o PKG sozinho. Ele só usa o que você fornece; nunca baixa, cria ou
-  contorna licença, e a licença não sai do seu PC. **A versão em disco não serve**, nem em ISO.
+  contorna licença, e a licença não sai do seu PC.
+- **Ou o seu próprio disco americano (BCUS98148)**, em ISO decifrada do seu disco: escolha o disco na configuração. O
+  launcher baixa as atualizações oficiais da Sony (uns 700 MB). ISO cifrada com arquivo de chave ainda não foi testada.
+- Cópias de outras regiões, em disco ou digitais, ainda não funcionam.
 - O launcher atualiza o jogo para a 01.30 sozinho, pelo servidor oficial da Sony.
 - Nada mais para decriptar o jogo: o launcher decripta o seu EBOOT.BIN sozinho e só fica com ele se o SHA-256 bater.
   **Não precisa de RPCS3 nem do firmware do PS3.** (Se o jogo já estiver instalado no RPCS3, o launcher também acha o
